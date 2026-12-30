@@ -1,0 +1,38 @@
+From: wh0ami7 <wh0ami7@users.noreply.github.com>
+Date: Wed, 31 Dec 2026 00:00:00 +0000
+Subject: [PATCH] kernel: enable aarch64 crypto extensions on qualcommbe
+
+qualcommax already aliases ccm, ctr, and ghash to the Cortex AES and
+GHASH modules. qualcommbe is the same ARMv8 crypto hardware. This does
+not enable the SoC QCE block.
+
+---
+ package/kernel/linux/modules/crypto.mk | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/package/kernel/linux/modules/crypto.mk b/package/kernel/linux/modules/crypto.mk
+--- a/package/kernel/linux/modules/crypto.mk
++++ b/package/kernel/linux/modules/crypto.mk
+@@ -119,5 +119,6 @@
+ endef
+ 
+ KernelPackage/crypto-ccm/qualcommax=$(KernelPackage/crypto-ccm/aarch64-ce)
++KernelPackage/crypto-ccm/qualcommbe=$(KernelPackage/crypto-ccm/aarch64-ce)
+ 
+ $(eval $(call KernelPackage,crypto-ccm))
+@@ -195,5 +196,6 @@
+ endef
+ 
+ KernelPackage/crypto-ctr/qualcommax=$(KernelPackage/crypto-ctr/aarch64-ce)
++KernelPackage/crypto-ctr/qualcommbe=$(KernelPackage/crypto-ctr/aarch64-ce)
+ 
+ $(eval $(call KernelPackage,crypto-ctr))
+@@ -371,5 +373,6 @@
+ endef
+ 
+ KernelPackage/crypto-ghash/qualcommax=$(KernelPackage/crypto-ghash/aarch64-ce)
++KernelPackage/crypto-ghash/qualcommbe=$(KernelPackage/crypto-ghash/aarch64-ce)
+ 
+ $(eval $(call KernelPackage,crypto-ghash))
+-- 
+2.43.0

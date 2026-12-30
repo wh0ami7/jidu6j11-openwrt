@@ -48,11 +48,9 @@ echo "::endgroup::"
 
 
 echo "::group::Copy custom BDFs"
-# BDF files live in bdf/ in this repo; the ipq-wifi package expects them in src/
-if [ -d "$ROOT/bdf" ]; then
-  mkdir -p package/firmware/ipq-wifi/src
-  cp -v "$ROOT"/bdf/* package/firmware/ipq-wifi/src/
-fi
+# bdf/ in this repo is modded regulatory and TX-power data. The RAM image
+# keeps the board files already merged for each SKU. Do not copy bdf/.
+echo "Skipping bdf/: upstream per-SKU calibration is used."
 echo "::endgroup::"
 
 

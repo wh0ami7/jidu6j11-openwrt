@@ -19,8 +19,8 @@ env:
   PR_NUMBER: "" # device support merged upstream in openwrt/openwrt#26498
   TARGET: qualcommbe
   SUBTARGET: ipq95xx
-  SKUS: "6111 6411 6611 6711 6811 6911"
-  EXPECTED_DEVICES: "6" # prepare.sh fails if .config does not enable exactly this many profiles
+  SKUS: "6911"
+  EXPECTED_DEVICES: "1" # prepare.sh fails if .config does not enable exactly this many profiles
   KEEP_RELEASES: "7"
 
 jobs:
@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [standard, minimal]
+        variant: [minimal]
 
     steps:
     - name: Checkout Code
@@ -98,7 +98,7 @@ jobs:
     - name: Prepare tree
       env:
         VARIANT: ${{ matrix.variant }}
-        KMODS_URL: https://sahilb69.github.io/jidu6j11-openwrt/kmods/${{ needs.check.outputs.tag }}-${{ matrix.variant }}/packages.adb
+        KMODS_URL: ""
       run: bash scripts/prepare.sh
 
     - name: Download sources
@@ -266,6 +266,7 @@ jobs:
 
         mkdir -p kmods
         for v in standard minimal; do
+          [ -d "kmods_stage/kmods-${v}" ] || continue
           rm -rf "kmods/${TAG}-${v}"
           mkdir -p "kmods/${TAG}-${v}"
           cp -r "kmods_stage/kmods-${v}/." "kmods/${TAG}-${v}/"
@@ -291,7 +292,7 @@ jobs:
 
         gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
         gh release create "$TAG" out/* \
-          --title "Snapshot $(date -u +%Y-%m-%d)" \
+          --title "JIDU6911 RAM test $(date -u +%Y-%m-%d)" \
           --notes-file release-notes.md
 
         gh release list --limit 100 --json tagName -q '.[].tagName' \
